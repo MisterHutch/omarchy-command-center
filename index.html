@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Omarchy Command Center</title>
+<meta name="viewport" content="width=device-width">
+<link rel="icon" href="/icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div><h1 id="host">Omarchy Command Center</h1><p id="sub">Connecting to this computer</p></div>
+  <nav aria-label="Quick actions">
+    <button data-do="btop">Open btop</button>
+    <button data-do="screenshot">Screenshot</button>
+    <button data-do="nightlight">Night light</button>
+    <button data-do="lock">Lock</button>
+    <button data-do="update" class="main" id="update">Update Omarchy</button>
+  </nav>
+</header>
+<p id="note" role="status" hidden></p>
+<main>
+  <section id="board" aria-label="Live system board"><svg id="pcb" role="img" aria-label="Mainboard with live readings"></svg><canvas id="flow" aria-hidden="true"></canvas></section>
+
+  <section id="crash">
+    <div>
+      <h2 id="c-title">Checking for crashes</h2>
+      <p id="c-when"></p>
+      <p id="c-kind"></p>
+      <p id="c-cause"></p>
+      <div class="row"><button data-do="diagnose" id="c-diag" class="main">Diagnose with agent</button><button id="c-edit">Record the cause</button></div>
+      <form id="c-form" hidden>
+        <label for="c-text">What caused this crash?</label>
+        <textarea id="c-text" rows="3" maxlength="600"></textarea>
+        <div class="row"><button class="main">Save cause</button><button type="button" id="c-cancel">Cancel</button></div>
+      </form>
+    </div>
+    <div>
+      <h3 id="w-title">Past seven days</h3>
+      <div id="w-bars"></div>
+      <h3>Before that one</h3>
+      <ul id="c-list"></ul>
+    </div>
+  </section>
+
+  <section id="trends">
+    <div><h2>Load, last five minutes</h2><svg id="g-load"></svg></div>
+    <div><h2>Temperature, last five minutes</h2><svg id="g-temp"></svg></div>
+  </section>
+
+  <section id="detail">
+    <div><h2>Busiest programs</h2><table><thead><tr><th>Program</th><th>CPU</th><th>Memory</th></tr></thead><tbody id="top"></tbody></table><p class="fine">Memory counts shared pages in every process, so programs with many processes read high.</p></div>
+    <div><h2>This computer</h2><dl id="facts"></dl></div>
+  </section>
+
+  <section id="theme">
+    <img id="wall" alt="Current wallpaper">
+    <div>
+      <h2 id="t-name">Theme</h2>
+      <p id="t-font"></p>
+      <div id="swatches"></div>
+      <label for="t-pick">Switch theme</label>
+      <div class="row"><select id="t-pick"></select><button id="t-set" class="main">Apply theme</button><button data-do="wallpaper">Next wallpaper</button></div>
+    </div>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
